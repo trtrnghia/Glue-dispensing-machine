@@ -1,0 +1,58 @@
+* =========================================================================
+* testhalcon.hdev - MVTec HALCON Multi-Scale Shape-Based Matching & Glue Path Overlay
+* =========================================================================
+* 1. Template: glue_dispense_job_back_template_model.dxf
+* 2. Path:     glue_dispense_job_back_glue_paths.json (hoặc DXF)
+* 3. Scene:    image.png
+* 4. Multi-scale Shape-based matching & Attach path center to object center (Green)
+* =========================================================================
+
+dev_close_window ()
+read_image (Image, 'image.png')
+get_image_size (Image, Width, Height)
+dev_open_window (0, 0, Width, Height, 'black', WindowHandle)
+dev_display (Image)
+dev_set_draw ('margin')
+dev_set_line_width (2)
+
+* 1. Đọc mô hình CAD từ file DXF vào XLD Contours
+read_contour_xld_dxf (CADContours, '../outputpackage/glue_dispense_job_back_template_model.dxf', [], [], DxfStatus)
+
+* 2. Tạo Scaled Shape Model từ CAD Contours (Đa scale)
+* Hỗ trợ dải Scale từ 0.2 đến 2.0 (tùy theo tỉ lệ mm sang pixel của camera)
+create_scaled_shape_model_xld (CADContours, 'auto', -rad(180), rad(360), 'auto', 0.2, 2.0, 'auto', 'auto', 'ignore_local_polarity', 5, ModelID)
+
+* 3. Tìm kiếm vị trí phôi trên ảnh Scene ở đa scale
+find_scaled_shape_model (Image, ModelID, -rad(180), rad(360), 0.2, 2.0, 0.7, 1, 0.5, 'least_squares', 0, 0.9, Row, Column, Angle, Scale, Score)
+
+* 4. Kiểm tra kết quả và đính đường keo
+if (|Score| > 0 and Score >= 0.70)
+    * Hiển thị biên dạng phôi tìm được
+    dev_set_color ('yellow')
+    dev_display_shape_matching_results (ModelID, 'yellow', Row, Column, Angle, Scale, Scale, 0)
+    
+    * Hiển thị tâm phôi tìm được
+    gen_cross_contour_xld (Cross, Row, Column, 20, Angle)
+    dev_set_color ('red')
+    dev_display (Cross)
+    
+    * Đọc đường keo (nếu nạp qua DXF hoặc danh sách điểm)
+    * Chuyển đổi hệ tọa độ: Đính tâm đường keo (0,0) vào tâm vật thể (Row, Column)
+    hom_mat2d_identity (HomMat2D)
+    hom_mat2d_scale (HomMat2D, Scale, Scale, 0, 0, HomMat2DScale)
+    hom_mat2d_rotate (HomMat2DScale, Angle, 0, 0, HomMat2DRotate)
+    hom_mat2d_translate (HomMat2DRotate, Row, Column, HomMat2DTransform)
+    
+    * Hiển thị đường keo màu XANH LÁ (GREEN)
+    dev_set_color ('green')
+    dev_set_line_width (2)
+    * (Nếu có GlueContours XLD: affine_trans_contour_xld (GlueContours, GlueContoursTransformed, HomMat2DTransform))
+    * dev_display (GlueContoursTransformed)
+    
+    disp_message (WindowHandle, 'Match OK! Col: ' + Column$'.2f' + ', Row: ' + Row$'.2f' + ', Scale: ' + Scale$'.4f' + ', Score: ' + (Score * 100)$'.1f' + '%', 'window', 12, 12, 'green', 'false')
+else
+    disp_message (WindowHandle, 'Match FAILED!', 'window', 12, 12, 'red', 'false')
+endif
+
+* Giải phóng bộ nhớ
+clear_shape_model (ModelID)

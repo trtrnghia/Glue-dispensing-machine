@@ -1,0 +1,44 @@
+# ninja log v7
+64	873	8126613991500000	modules/shared_types/CMakeFiles/shared_types.dir/src/job_config.cpp.obj	6d4c9e78b1cfee6d
+160	1387	8126613992460000	modules/vision_generator/CMakeFiles/vision_generator.dir/src/raster_generator.cpp.obj	6a925853f2e573f5
+188	1444	8126613992770000	modules/vision_generator/CMakeFiles/vision_generator.dir/src/template_trainer.cpp.obj	488066b604f458bc
+494	1523	8126613995920000	tests/CMakeFiles/glue_tests.dir/test_cad_engine.cpp.obj	9597c4bbf447150e
+550	1605	8126613996400000	tests/CMakeFiles/glue_tests.dir/test_vision_matcher.cpp.obj	f25d6bdb50b4cfbb
+607	1731	8126613997010000	tests/CMakeFiles/glue_tests.dir/test_coordinate_motion.cpp.obj	7494c3088a8cae8c
+665	1840	8126613997540000	tests/CMakeFiles/glue_tests.dir/test_job_package.cpp.obj	7d3d63f1191651f9
+723	1917	8126613998140000	tests/CMakeFiles/glue_tests.dir/test_end_to_end.cpp.obj	a37ffaba1ed07f30
+1248	2392	8126614003520000	modules/shared_types/libshared_types.a	f992d2db6be20ba2
+64	1917	8126618327980000	build.ninja	b4928453276db05c
+64	1917	8126618321440000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/cmake_install.cmake	b4928453276db05c
+64	1917	8126618322010000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/shared_types/cmake_install.cmake	b4928453276db05c
+64	1917	8126618322730000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/cad_engine/cmake_install.cmake	b4928453276db05c
+64	1917	8126618323410000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/vision_generator/cmake_install.cmake	b4928453276db05c
+64	1917	8126618323980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/matcher_engine/cmake_install.cmake	b4928453276db05c
+64	1917	8126618324560000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/motion_dispatcher/cmake_install.cmake	b4928453276db05c
+64	1917	8126618325480000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/app/cmake_install.cmake	b4928453276db05c
+64	1917	8126618326460000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/tests/cmake_install.cmake	b4928453276db05c
+64	1917	8126618321650000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/CTestTestfile.cmake	b4928453276db05c
+64	1917	8126618322230000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/shared_types/CTestTestfile.cmake	b4928453276db05c
+64	1917	8126618322950000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/cad_engine/CTestTestfile.cmake	b4928453276db05c
+64	1917	8126618323650000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/vision_generator/CTestTestfile.cmake	b4928453276db05c
+64	1917	8126618324210000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/matcher_engine/CTestTestfile.cmake	b4928453276db05c
+64	1917	8126618324820000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/motion_dispatcher/CTestTestfile.cmake	b4928453276db05c
+64	1917	8126618325830000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/app/CTestTestfile.cmake	b4928453276db05c
+64	1917	8126618326720000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/tests/CTestTestfile.cmake	b4928453276db05c
+66	1852	8126618327980000	build.ninja	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/cmake_install.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/shared_types/cmake_install.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/cad_engine/cmake_install.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/vision_generator/cmake_install.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/matcher_engine/cmake_install.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/motion_dispatcher/cmake_install.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/app/cmake_install.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/tests/cmake_install.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/CTestTestfile.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/shared_types/CTestTestfile.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/cad_engine/CTestTestfile.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/vision_generator/CTestTestfile.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/matcher_engine/CTestTestfile.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/modules/motion_dispatcher/CTestTestfile.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/app/CTestTestfile.cmake	b4928453276db05c
+66	1852	8126618327980000	G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/tests/CTestTestfile.cmake	b4928453276db05c

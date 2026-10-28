@@ -3,5 +3,29 @@
   "python.linting.pylintEnabled": false,
   "python.linting.flake8Enabled": false,
   "python.linting.mypyEnabled": false,
-  "python.linting.enabled": false
+  "python.linting.enabled": false,
+  "C_Cpp.default.compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/**",
+    "C:/msys64/ucrt64/include",
+    "C:/msys64/ucrt64/include/opencascade",
+    "C:/msys64/ucrt64/include/opencv4",
+    "C:/msys64/ucrt64/include/qt6",
+    "C:/msys64/ucrt64/include/qt6/QtCore",
+    "C:/msys64/ucrt64/include/qt6/QtGui",
+    "C:/msys64/ucrt64/include/qt6/QtWidgets",
+    "C:/msys64/ucrt64/include/qt6/QtOpenGLWidgets",
+    "C:/msys64/ucrt64/include/qt6/**"
+  ],
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.generator": "Ninja",
+  "python-envs.pythonProjects": [
+    {
+      "path": ".",
+      "envManager": "ms-python.python:conda",
+      "packageManager": "ms-python.python:conda"
+    }
+  ]
 }

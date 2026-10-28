@@ -1,0 +1,41 @@
+{
+  "format": "glue_paths/v1",
+  "paths": [],
+  "source_file": "TOP_LID",
+  "template_ref": {
+    "cad_bounds": {
+      "max_x": 122.0,
+      "max_y": 59.0,
+      "min_x": -122.0,
+      "min_y": -59.0
+    },
+    "height_px": 671,
+    "origin_pixel": [
+      650.0,
+      335.0
+    ],
+    "padding_px": 40,
+    "pixels_per_mm": 5.0,
+    "width_px": 1300
+  },
+  "units": "mm",
+  "view": {
+    "axis_x": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "axis_y": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "depth_mm": 0.0,
+    "name": "top",
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}

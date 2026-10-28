@@ -1,0 +1,3 @@
+# view=top, depth_mm=0.0000, units=mm
+# template_w=1300, template_h=671, k=5.0000 px/mm
+path_id,closed,center_x_mm,center_y_mm,angle_deg,start_tangent_deg,winding,point_index,x_mm,y_mm,u_px,v_px
