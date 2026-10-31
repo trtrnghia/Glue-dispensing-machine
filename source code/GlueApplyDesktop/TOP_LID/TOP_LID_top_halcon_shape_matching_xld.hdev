@@ -1,0 +1,47 @@
+* =========================================================================
+* MVTec HALCON HDevelop Script - Shape-Based Matching with CAD Models (XLD)
+* Dự án: GlueApplyDesktop - Trình xuất dữ liệu robot bơm keo tự động
+* Mã phôi: TOP_LID
+* File CAD Matching: TOP_LID_top_template_model.dxf (CHỈ CHỨA BIÊN DẠNG PHÔI, ĐÃ TÁCH BỎ ĐƯỜNG KEO)
+* Tỷ lệ camera: 5.000 px/mm
+* =========================================================================
+
+dev_close_window ()
+dev_open_window (0, 0, 1024, 768, 'black', WindowHandle)
+dev_set_draw ('margin')
+dev_set_color ('yellow')
+dev_set_line_width (2)
+
+* 1. Đọc trực tiếp vector CAD từ file DXF vào XLD Contours (Chuẩn Sub-pixel)
+* Lưu ý: File DXF này CHỈ chứa đường nét hình học phôi (CAD_CONTOURS), KHÔNG chứa đường đi keo!
+read_contour_xld_dxf (CADContours, 'TOP_LID_top_template_model.dxf', [], [], DxfStatus)
+
+* 2. Tùy chọn: Chuyển đổi tọa độ mm sang pixel nếu file DXF ở đơn vị mm
+* ScaleFactor := 5.000
+* hom_mat2d_identity (HomMat2D)
+* hom_mat2d_scale (HomMat2D, ScaleFactor, ScaleFactor, 0, 0, HomMat2DScale)
+* affine_trans_contour_xld (CADContours, CADContours, HomMat2DScale)
+
+* 3. Tạo Shape Model từ CAD Contours của phôi trần
+* 'ignore_local_polarity' đảm bảo khớp chính xác trong mọi điều kiện ánh sáng nhà xưởng
+create_shape_model_xld (CADContours, 'auto', -rad(180), rad(360), 'auto', 'auto', 'ignore_local_polarity', 5, ModelID)
+
+* 4. Giả lập ảnh camera hoặc nạp ảnh chụp thực tế từ camera công nghiệp
+* read_image (ImageCamera, 'camera_capture.png')
+* find_shape_model (ImageCamera, ModelID, -rad(180), rad(360), 0.7, 1, 0.5, 'least_squares', 0, 0.9, Row, Column, Angle, Score)
+
+* 5. Hiển thị kết quả tìm kiếm và truyền tọa độ sang Robot bơm keo
+* if (|Score| > 0 and Score >= 0.80)
+*     dev_display_shape_matching_results (ModelID, 'green', Row, Column, Angle, 1, 1, 0)
+*     disp_message (WindowHandle, 'Match OK! Score: ' + Score, 'window', 12, 12, 'black', 'true')
+*     
+*     * Nạp đường keo DXF riêng biệt và biến đổi tọa độ theo vị trí phôi vừa tìm được:
+*     * read_contour_xld_dxf (GlueContours, 'TOP_LID_glue_paths.dxf', [], [], DxfStatusGlue)
+*     * vector_angle_to_rigid (0, 0, 0, Row, Column, Angle, HomMat2DRigid)
+*     * affine_trans_contour_xld (GlueContours, GlueContoursTransformed, HomMat2DRigid)
+*     * dev_set_color ('cyan')
+*     * dev_display (GlueContoursTransformed)
+* endif
+
+* Giải phóng bộ nhớ model khi kết thúc
+* clear_shape_model (ModelID)

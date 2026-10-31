@@ -1,5 +1,0 @@
-if(EXISTS "G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/tests/glue_tests[1]_tests.cmake")
-  include("G:/My Drive/Project/GLUE01/source code/GlueApplyDesktop/build/tests/glue_tests[1]_tests.cmake")
-else()
-  add_test(glue_tests_NOT_BUILT glue_tests_NOT_BUILT)
-endif()
